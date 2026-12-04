@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko" xmlns="http://www.w3.org/1999/xhtml" style="display:flex;height:100%;flex-direction:column;">
+<head>
+	<meta charset="utf-8" />
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<title>Nukcanon ESP32 Gokart</title>
+	<base href='./' />
+	<link rel="stylesheet" href="https://nukcanon.github.io/nukcanon/css/style.css?v=20260915-7" />
+	<script type="module" src="https://unpkg.com/esp-web-tools@9.0.3/dist/web/install-button.js?module"></script>
+	<style>
+		.wiring-table {
+			border-collapse: collapse;
+			width: 80%;
+			max-width: 800px;
+			margin: 10px auto;
+			font-size: 1em;
+		}
+		.wiring-table th, .wiring-table td {
+			border: 1px solid #ddd;
+			padding: 5px;
+			text-align: center;
+			vertical-align: middle;
+		}
+		.wiring-table th {
+			background-color: #f2f2f2;
+			font-weight: bold;
+			color: #333;
+		}
+		.wiring-table tr:nth-child(even) {
+			background-color: #f9f9f9;
+		}
+		.section-title {
+			color: #0066cc;
+			font-size: 1.5em;
+			font-weight: bold;
+			margin-bottom: 15px;
+			display: inline-block;
+			border-bottom: 2px solid #0066cc;
+			padding-bottom: 5px;
+		}
+		.install-button {
+			font-size: 1.2rem;
+			padding: 12px 24px;
+			background-color: #0066cc;
+			color: white;
+			border-radius: 8px;
+			cursor: pointer;
+			border: none;
+		}
+	</style>
+</head>
+<body class="doc-page" style="padding-bottom:3px;align-items:center">
+	<header class="site-header">
+		<div class="header-inner">
+			<a class="brand" href="https://nukcanon.github.io/nukcanon/" aria-label="Nukcanon 홈">
+				<span class="brand-copy"><strong>Nukcanon</strong><small>Project Archive</small></span>
+			</a>
+			<nav aria-label="주요 메뉴">
+				<a class="home-link" href="https://nukcanon.github.io/nukcanon/">
+					<svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 11 9-8 9 8v9a1 1 0 0 1-1 1h-5v-7H9v7H4a1 1 0 0 1-1-1v-9Z"/></svg>
+					Home
+				</a>
+			</nav>
+		</div>
+	</header>
+	<div class="page-shell" style="margin: auto; padding: 0px 6px 36px; max-width: 960px;">
+		<div class='navfoldercontainer'>
+			<div class='navfolder'>
+				<h2>ESP32 Gokart<br>OneClick uploader</h2>
+			</div>
+
+			<div style="text-align: center; margin-top: 30px;">
+				<div class="section-title">ESP32 버전 (LED · 블루투스)</div>
+			</div>
+			<div style="line-height:2.0em">
+				<ol>
+					<li>ESP32를 컴퓨터에 연결합니다.</li>
+					<li>ESP32 드라이버(CH340 혹은 CP210X)가 설치되어 있어야 합니다.</li>
+					<li>ESP32를 사용하는 다른 프로그램(Arduino IDE 등)을 모두 끕니다.
+						<br><span style="color:red; font-size:0.9em;">* 특히 Arduino IDE의 시리얼 모니터가 켜져있으면 업로드가 불가능합니다.</span></li>
+					<li>아래 <strong>CONNECT (Click to Install)</strong> 버튼을 누르고, 팝업창에서 ESP32가 연결된 포트를 선택합니다.</li>
+					<li>설치가 끝나면 <a target="_blank" href="https://nukcanon.github.io/gokart-controller/">고카트 조종기</a>에서 블루투스로 조종할 수 있습니다.</li>
+				</ol>
+			</div>
+
+			<div style="display: block; width: 100%; text-align: center; margin: 0 auto; padding: 0px 6px 6px;">
+				<table class="wiring-table">
+					<thead>
+						<tr>
+							<th style="width: 10%;">핀 번호</th>
+							<th style="width: 45%;">연결 부품</th>
+							<th style="width: 45%;">연결 부품 핀 이름</th>
+						</tr>
+					</thead>
+					<tbody>
+						<tr>
+							<td>4</td>
+							<td>MDD10A</td>
+							<td>DIR1</td>
+						</tr>
+						<tr>
+							<td>32</td>
+							<td>CHC-104B-M4 조이스틱</td>
+							<td>Y축 가변저항 가운데 핀</td>
+						</tr>
+						<tr>
+							<td>14</td>
+							<td>네오픽셀 LED (오른쪽)</td>
+							<td>Data In (DIN)</td>
+						</tr>
+						<tr>
+							<td>33</td>
+							<td>CHC-104B-M4 조이스틱</td>
+							<td>X축 가변저항 가운데 핀</td>
+						</tr>
+						<tr>
+							<td>16</td>
+							<td>MDD10A</td>
+							<td>PWM1</td>
+						</tr>
+						<tr>
+							<td>18</td>
+							<td>MDD10A</td>
+							<td>DIR2</td>
+						</tr>
+						<tr>
+							<td>19</td>
+							<td>MDD10A</td>
+							<td>PWM2</td>
+						</tr>
+						<tr>
+							<td>26</td>
+							<td>네오픽셀 LED (후방)</td>
+							<td>Data In (DIN)</td>
+						</tr>
+						<tr>
+							<td>27</td>
+							<td>네오픽셀 LED (왼쪽)</td>
+							<td>Data In (DIN)</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+
+			<div style="text-align: center; max-width: 960px; margin: 10px auto;">
+				<esp-web-install-button manifest="manifest.json">
+					<button slot="activate" class="install-button">
+						CONNECT (Click to Install)
+					</button>
+				</esp-web-install-button>
+			</div>
+		</div>
+	</div>
+</body>
+</html>

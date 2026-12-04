@@ -29,11 +29,6 @@
 		.wiring-table tr:nth-child(even) {
 			background-color: #f9f9f9;
 		}
-		.version-section {
-			margin-top: 40px;
-			padding-top: 20px;
-			border-top: 2px dashed #eee;
-		}
 		.section-title {
 			color: #0066cc;
 			font-size: 1.5em;
@@ -92,7 +87,7 @@
 			</div>
 
 			<div style="text-align: center; margin-top: 30px;">
-				<div class="section-title">1. Arduino 버전 (Nano)</div>
+				<div class="section-title">Arduino Nano 버전</div>
 			</div>
 			<div style="line-height:2.0em">
 				<ol>
@@ -166,95 +161,6 @@
 				</div>
 			</div>
 
-			<div class="version-section" style="text-align: center;">
-				<div class="section-title">2. ESP32 버전</div>
-			</div>
-			<div style="line-height:2.0em">
-				<ol>
-					<li>ESP32를 컴퓨터에 연결합니다.</li>
-					<li>ESP32 드라이버(CH340 혹은 CP210X)가 설치되어 있어야 합니다.</li>
-					<li>아래 <strong>CONNECT (Click to Install)</strong> 버튼을 눌러 업로드합니다.</li>
-				</ol>
-			</div>
-
-			<div style="display: block; width: 100%; text-align: center; margin: 0 auto; padding: 0px 6px 6px;">
-				<table class="wiring-table" style="margin: 10px auto;">
-					<thead>
-						<tr>
-							<th style="width: 10%;">핀 번호</th>
-							<th style="width: 45%;">연결 부품</th>
-							<th style="width: 45%;">연결 부품 핀 이름</th>
-						</tr>
-					</thead>
-					<tbody>
-						<tr>
-							<td>4</td>
-							<td>MDD10A</td>
-							<td>DIR1</td>
-						</tr>
-						<tr>
-							<td>32</td>
-							<td>CHC-104B-M4 조이스틱</td>
-							<td>Y축 가변저항 가운데 핀</td>
-						</tr>
-						<tr>
-							<td>14</td>
-							<td>네오픽셀 LED (오른쪽)</td>
-							<td>Data In (DIN)</td>
-						</tr>
-						<tr>
-							<td>33</td>
-							<td>CHC-104B-M4 조이스틱</td>
-							<td>X축 가변저항 가운데 핀</td>
-						</tr>
-						<tr>
-							<td>16</td>
-							<td>MDD10A</td>
-							<td>PWM1</td>
-						</tr>
-						<tr>
-							<td>18</td>
-							<td>MDD10A</td>
-							<td>DIR2</td>
-						</tr>
-						<tr>
-							<td>19</td>
-							<td>MDD10A</td>
-							<td>PWM2</td>
-						</tr>
-						<tr>
-							<td>26</td>
-							<td>네오픽셀 LED (후방)</td>
-							<td>Data In (DIN)</td>
-						</tr>
-						<tr>
-							<td>27</td>
-							<td>네오픽셀 LED (왼쪽)</td>
-							<td>Data In (DIN)</td>
-						</tr>
-					</tbody>
-				</table>
-			</div>
-
-			<div style="text-align: center; max-width: 960px; margin: 10px auto;">
-				<style>
-					esp-web-install-button::part(button) {
-						font-size: 1.2rem;
-						padding: 12px 24px;
-						background-color: #0066cc;
-						color: white;
-						border-radius: 8px;
-						cursor: pointer;
-						border: none;
-					}
-				</style>
-				<script type="module" src="https://unpkg.com/esp-web-tools@9.0.3/dist/web/install-button.js?module"></script>
-				<esp-web-install-button manifest="manifest.json">
-					<button slot="activate" style="font-size: 1.2rem; padding: 12px 24px; background-color: #0066cc; color: white; border-radius: 8px; cursor: pointer; border: none;">
-						CONNECT (Click to Install)
-					</button>
-				</esp-web-install-button>
-			</div>
 		</div>
 	</div>
 </body>
